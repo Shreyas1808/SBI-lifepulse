@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sbi_lifepulse_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/
+      - DATABASE_NAME=sbi_lifepulse
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    env_file:
+      - backend/.env
+    depends_on:
+      - mongodb
+    networks:
+      - lifepulse_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sbi_lifepulse_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - lifepulse_network
+
+  mongodb:
+    image: mongo:6.0
+    container_name: sbi_lifepulse_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - lifepulse_network
+
+networks:
+  lifepulse_network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
+

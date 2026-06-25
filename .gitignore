@@ -1,0 +1,26 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDEs and editors
+.vscode/
+.idea/
+
+# Environment files and secrets
+.env
+.env.*
+
+# Frontend build and dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend virtual environments and caches
+backend/pycache/
+backend/__pycache__/
+backend/.venv/
+backend/venv/
+backend/env/
